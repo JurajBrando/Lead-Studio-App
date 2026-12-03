@@ -1,0 +1,24 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Summer Engine local-only state
+.summer/local/
+
+# Web Only build output
+.web/
+
+# Affiliate engine: local pipeline state and generated handovers
+data/
+__pycache__/
+
+# Local scratch: probe scripts, logs, browser profiles, downloaded feeds
+_*
+*.translation
+project.godot.bak
+.cargo/
+.agents/
+.summer/
+rust-reference/
+.tmp_chrome*/
+.tmp_edge/

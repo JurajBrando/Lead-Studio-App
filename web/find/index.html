@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0f0d">
+  <title>Lead Studio</title>
+  <link rel="manifest" href="/find/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="/find/icon-192.png">
+  <link rel="apple-touch-icon" href="/find/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Lead Studio">
+  <link rel="stylesheet" href="/find/styles.css?v=39">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="mark">LS</div>
+      <div>
+        <h1>Lead Studio</h1>
+        <p id="source-line">loading company table...</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="pill act" data-act="import-open" title="Import contacts from files or a folder">Import files</button>
+      <a class="pill" id="hf-pill" href="https://huggingface.co/datasets/Jurajbrando/lead-studio-data" target="_blank" rel="noopener">3.9M rows</a>
+    </div>
+  </header>
+  <input id="contact-files" type="file" multiple hidden accept=".csv,.tsv,.txt,.vcf,.vcard,.eml,.md,.json,.html,.htm,.xml,.log">
+  <input id="contact-dir" type="file" webkitdirectory multiple hidden>
+
+  <main id="app"></main>
+  <nav class="tabbar" id="tabbar" aria-label="Sections"></nav>
+  <div id="sheet" class="sheet hidden"></div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="/find/app.js?v=40"></script>
+</body>
+</html>

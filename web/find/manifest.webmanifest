@@ -1,0 +1,16 @@
+{
+  "name": "Lead Studio",
+  "short_name": "Lead Studio",
+  "description": "Find, qualify, engage and refer affiliates from your own databases.",
+  "start_url": "/find/",
+  "scope": "/find/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0f0d",
+  "theme_color": "#0b0f0d",
+  "icons": [
+    { "src": "/find/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/find/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/find/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Affiliate Engine</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="mark">A</div>
+      <div>
+        <h1>Affiliate Engine</h1>
+        <p class="flow">Find <span>&rarr;</span> Qualify <span>&rarr;</span> Engage <span>&rarr;</span> Refer</p>
+      </div>
+    </div>
+    <div class="top-right">
+      <label class="field inline">
+        <span>Offer</span>
+        <select id="offer-select"></select>
+      </label>
+      <div id="window-pill" class="pill">checking window</div>
+    </div>
+  </header>
+
+  <div id="missing" class="banner hidden"></div>
+
+  <section class="stages" id="stages">
+    <button class="stage-card" data-stage="found">
+      <span class="stage-num">01</span>
+      <span class="stage-name">Find</span>
+      <strong id="count-found">0</strong>
+      <span class="stage-note">new leads pulled from the ICP exports</span>
+    </button>
+    <button class="stage-card" data-stage="qualified">
+      <span class="stage-num">02</span>
+      <span class="stage-name">Qualify</span>
+      <strong id="count-qualified">0</strong>
+      <span class="stage-note">scored A/B/C, role mailboxes filtered</span>
+    </button>
+    <button class="stage-card" data-stage="engage">
+      <span class="stage-num">03</span>
+      <span class="stage-name">Engage</span>
+      <strong id="count-engage">0</strong>
+      <span class="stage-note">approved and emailed, one at a time</span>
+    </button>
+    <button class="stage-card" data-stage="referred">
+      <span class="stage-num">04</span>
+      <span class="stage-name">Refer</span>
+      <strong id="count-referred">0</strong>
+      <span class="stage-note">packaged for the offer owner</span>
+    </button>
+  </section>
+
+  <section class="toolbar">
+    <div class="toolbar-left">
+      <input id="q" type="search" placeholder="Search company, person, domain or email">
+      <select id="f-country" title="Country"><option value="">Any country</option></select>
+      <select id="f-size" title="Company size">
+        <option value="">Any size</option>
+        <option value="small">Small (1-50)</option>
+        <option value="medium">Medium (51-500)</option>
+        <option value="large">Large (500+)</option>
+      </select>
+      <input id="f-industry" type="text" placeholder="Industry contains" title="Industry">
+      <label class="check"><input id="f-person" type="checkbox"> Named person only</label>
+      <label class="check"><input id="f-direct" type="checkbox" checked> Direct mailboxes</label>
+    </div>
+    <div class="toolbar-right">
+      <label class="field inline small">
+        <span>Pull</span>
+        <input id="f-limit" type="number" value="60" min="5" max="300">
+      </label>
+      <button id="btn-find" class="btn primary">Find leads</button>
+      <button id="btn-qualify" class="btn">Qualify all</button>
+      <button id="btn-replies" class="btn">Check replies</button>
+    </div>
+  </section>
+
+  <main class="layout">
+    <section class="panel table-panel">
+      <div class="panel-head">
+        <div>
+          <h2 id="list-title">Leads</h2>
+          <p id="list-sub" class="muted">Pick an offer, then pull new leads.</p>
+        </div>
+        <div class="bulk">
+          <label class="check"><input id="select-all" type="checkbox"> Select all</label>
+          <button id="btn-compose" class="btn">Compose selected</button>
+          <button id="btn-approve" class="btn">Approve</button>
+          <button id="btn-send" class="btn accent">Send</button>
+          <button id="btn-refer" class="btn teal">Create handover</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="leads-table">
+          <thead>
+            <tr>
+              <th class="w-check"></th>
+              <th class="w-score">Score</th>
+              <th>Company</th>
+              <th>Contact</th>
+              <th>Email</th>
+              <th>Fit</th>
+              <th>Stage</th>
+              <th>Email ready</th>
+            </tr>
+          </thead>
+          <tbody id="leads-body">
+            <tr><td colspan="8" class="empty">No leads loaded yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel-foot">
+        <span id="table-note" class="muted"></span>
+      </div>
+    </section>
+
+    <aside id="drawer" class="drawer hidden">
+      <div class="drawer-head">
+        <div>
+          <h2 id="d-company">Company</h2>
+          <p id="d-meta" class="muted"></p>
+        </div>
+        <button id="d-close" class="icon" title="Close">&times;</button>
+      </div>
+      <div class="drawer-body">
+        <div class="score-row">
+          <div id="d-score" class="score big">0</div>
+          <div>
+            <div id="d-tier" class="tier">C</div>
+            <div id="d-stage" class="muted small-text">found</div>
+          </div>
+          <div id="d-reasons" class="reasons"></div>
+        </div>
+        <div id="d-blockers" class="blockers"></div>
+        <dl id="d-facts" class="facts"></dl>
+
+        <div class="email-block">
+          <div class="email-head">
+            <h3>First email</h3>
+            <span id="d-words" class="pill small">0 words</span>
+          </div>
+          <label class="field"><span>Subject</span>
+            <input id="d-subject" type="text" placeholder="Compose to fill this">
+          </label>
+          <label class="field"><span>Body</span>
+            <textarea id="d-body" rows="14" placeholder="Compose to fill this"></textarea>
+          </label>
+          <div class="drawer-actions">
+            <button id="d-compose" class="btn">Compose</button>
+            <button id="d-save" class="btn">Save edit</button>
+            <button id="d-approve" class="btn">Approve</button>
+            <button id="d-send" class="btn accent">Send</button>
+            <button id="d-suppress" class="btn ghost">Suppress</button>
+          </div>
+          <p id="d-send-note" class="muted small-text"></p>
+        </div>
+        <div class="events">
+          <h3>Activity</h3>
+          <ul id="d-events"></ul>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <section class="bottom">
+    <div class="panel">
+      <div class="panel-head"><h2>Handovers</h2><span class="muted">CSV files in data/handovers</span></div>
+      <ul id="handover-list" class="handover-list"><li class="empty">None yet.</li></ul>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Activity</h2><span class="muted">latest pipeline events</span></div>
+      <ul id="activity-list" class="activity-list"><li class="empty">Nothing yet.</li></ul>
+    </div>
+  </section>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
